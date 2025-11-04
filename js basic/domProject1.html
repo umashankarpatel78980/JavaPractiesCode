@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="inputtext" type="text" placeholder="Enter image UIL" >
+    <button onclick="addImage()">Add Image</button>
+   <table id="imageCantiner" border="1"></table>
+   <script>
+    function addImage(){
+        let images=[];
+        const addimage=document.getElementById("inputtext");
+        if(addimage) images.push(addImage)
+        let row;
+        row = document.createElement('tr');
+        imageCantiner.appendChild(row);
+        let data = document.createElement('td');
+        data.innerHTML=`<img src="${image}"/>`;
+        row.appendChild(data);
+    }
+   </script>
+</body>
+</html>

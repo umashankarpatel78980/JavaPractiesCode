@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Bootstrap Example</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        small {
+            color: red;
+        }
+        #captchaText{
+            font-size: 30px;
+            border: 1px solid black;
+            padding: 5px;
+            margin-left: 10px;
+            font-style: italic;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <form>
+            <div class="form-group">
+                <label>Username</label>
+                <input onkeyup="validateUsername()" id="username" type="text" class="form-control" placeholder="Enter your name" />
+                <small id="usernameError"></small>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <div class="input-group">
+                    <input onkeyup="validatePassword()" type="password" class="form-control" placeholder="Your password"
+                        id="password">
+                    <div class="input-group-append">
+                        <span onclick="togglePassword(this)" style="cursor: pointer;"
+                            class="input-group-text">Show</span>
+                    </div>
+                </div>
+                <small id="passwordError"></small>
+            </div>
+            <div class="form-group">
+                <label>Enter contact number</label>
+                <input  type="text" class="form-control" id="contact"
+                    placeholder="Enter contact number" />
+                <small id="contactError"></small>
+            </div>
+            <div class="form-group">
+                <label>You are not a robot</label>
+                <span id="captchaText"></span>
+                <input id="captchaInput" type="text" class="form-control" placeholder="Enter captcha"/>
+                <small id="captchaError"></small>
+            </div>
+            <div class="form-group">
+                <label>E-mail</label>
+                <input  id="email" type="text" class="form-control" placeholder="Enter E-mail"/>
+                <small id="emailError"></small>
+            </div>
+            <div class="form-group">
+                <label>Gender :</label>&nbsp;&nbsp;&nbsp;
+                <input  id="male" name="gender" type="radio" />&nbsp;&nbsp;<label>Male</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <input  id="female" name="gender" type="radio" />&nbsp;&nbsp;<label>Fe-male</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <input  id="other" name="gender" type="radio" />&nbsp;&nbsp;<label>Other</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <small id="radioError"></small>
+            </div>
+            <div>
+                <div>
+                    <input type="checkbox" id="checkBox">
+                    <label >I agree </label>
+                </div>
+                <small id="checkboxError"></small>
+            </div>
+            <div class="form-gorup">
+                <button onclick="return validateData()" class="btn btn-success" type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        function generateCaptcha() {
+            let uniquechar = "";
+            const randomchar = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            for (let i = 1; i <= 5; i++) {
+                uniquechar += randomchar.charAt(Math.random() * randomchar.length)
+            }
+            let captchObj = document.getElementById("captchaText");
+            captchObj.innerText = uniquechar;
+        }
+        generateCaptcha();
+        function validateCaptcha(){
+           try{ 
+            let status = true;
+            let captchaText = document.getElementById("captchaText").innerText;
+            let captchaInput = document.getElementById("captchaInput").value;
+            let captchaError = document.getElementById("captchaError");
+            if(captchaText != captchaInput){
+                status = false;
+                captchaError.innerText = "Invalid captcha";
+            }
+            else
+              captchaError.innerText = "";
+           }
+           catch(err){
+            console.log(err);
+           }
+    
+              return status;
+        }
+        function validateContact() {
+            let status = true;
+            let contact = document.getElementById("contact").value;
+            let contactError = document.getElementById("contactError");
+            if (contact.length == 0) {
+                status = false;
+                contactError.innerText = "Contact number is required";
+            }
+            else if (isNaN(contact)) {
+                status = false;
+                contactError.innerText = "Only digits are allowed";
+            }
+            else if (contact.length != 10) {
+                status = false;
+                contactError.innerText = "Contact number must have 10 digits";
+            }
+            else
+                contactError.innerText = "";
+            return status;
+        }
+        function togglePassword(currentObj) {
+            let password = document.getElementById("password");
+            if (currentObj.innerText == "Show") {
+                password.type = "text"
+                currentObj.innerText = "Hide";
+            }
+            else if (currentObj.innerText == "Hide") {
+                password.type = "password";
+                currentObj.innerText = "Show"
+            }
+        }
+        function validatePassword() {
+            let status = true;
+            let password = document.getElementById("password").value;
+            let passwordError = document.getElementById("passwordError");
+            if (password.length == 0) {
+                status = false;
+                passwordError.innerText = "Password is required";
+            }
+            else if (password.length < 6 || password.length > 10) {
+                status = false;
+                passwordError.innerText = "Password length must be between 6 to 10";
+            }
+            else
+                passwordError.innerText = "";
+            return status;
+        }
+        function validateUsername() {
+            let status = true;
+            let username = document.getElementById("username").value;
+            let usernameError = document.getElementById("usernameError");
+            if (username.length == 0) {
+                status = false;
+                usernameError.innerText = "username is required.";
+            }
+            else
+                usernameError.innerText = "";
+            return status;
+        }
+        function validateEmail() {
+            let status = true;
+            let emailInput = document.getElementById("email").value;
+            let emailError = document.getElementById("emailError");
+            const emailchar = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@._$";
+            if (emailInput.length == 0) {
+                status = false;
+                emailError.innerText = "Email is required";
+            }else if ( emailCheck(emailInput)) {
+                status = false;
+                emailError.innerText = "Enter a valid email address";
+            }
+            // else if (emailInput.length >= 15) {
+            //     status = false;
+            //     emailError.innerText = "email number must grether than 10 char";
+            // }
+            else
+                emailError.innerText = "";
+            return status;
+        }
+        function emailCheck(emailInput){
+            for (let index = 0; index < emailInput.length; index++) {
+               if(emailInput.charAt(index)=='@'){
+                return true;
+               }
+               if()
+            }
+            return false; 
+        }
+        function validatecheckbox(){
+             let status =true;
+            const checkbox=document.getElementById("checkBox");
+            const checkboxError=document.getElementById("checkboxError");
+            if(!checkbox.checked){
+                status=false;
+                checkboxError.innerText="You must agree .";
+            }
+            else{
+                checkboxError.innerText="";
+            }
+        }
+        function validate(){
+             let status =true;
+            const checkbox=document.getElementById("checkBox");
+            const checkboxError=document.getElementById("checkboxError");
+            if(!checkbox.checked){
+                status=false;
+                checkboxError.innerText="You must agree .";
+            }
+            else{
+                checkboxError.innerText="";
+            }
+        }
+        function validateData() {
+            let usernameStatus = validateUsername();
+            let passwordStatus = validatePassword();
+            let contactStaus = validateContact();
+            let captchaStatus = validateCaptcha();
+            let emailStatus=validateEmail();
+            let checkboxStatus=validatecheckbox();
+            if (usernameStatus && passwordStatus && contactStaus && captchaStatus && emailStatus &&checkboxStatus)
+                return true;
+            return false;
+        }
+    </script>
+</body>
+
+</html>

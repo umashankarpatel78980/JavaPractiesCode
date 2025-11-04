@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body></body>
+<Script>
+    const tempAPI=
+    [{"id":11,"title":"Annibale Colombo Bed","price":1899.99},
+    {"id":12,"title":"Annibale Colombo Sofa","price":2499.99},
+    {"id":13,"title":"Bedside Table African Cherry","price":299.99},
+    {"id":14,"title":"Knoll Saarinen Executive Conference Chair","price":499.99},
+    {"id":15,"title":"Wooden Bathroom Sink With Mirror","price":799.99},
+    {"id":16,"title":"Apple","price":1.99},
+    {"id":17,"title":"Beef Steak","price":12.99},
+    {"id":18,"title":"Cat Food","price":8.99},
+    {"id":19,"title":"Chicken Meat","price":9.99},
+    {"id":20,"title":"Cooking Oil","price":4.99}]
+
+
+    document.write("<table border='1' width='100%'>");
+    document.write("<thead>")
+    document.write("<tr>");
+    document.write("<td>Id</td>");
+    document.write("<td>Title</td>");
+    document.write("<td>Price</td>");    
+    document.write("</tr>");        
+    document.write("</thead>");        
+    document.write("<tbody>");
+    for(let result of tempAPI){
+        document.write("<tr>");
+        document.write(`<td>${result.id}</td>`);
+        document.write(`<td>${result.title}</td>`);
+        document.write(`<td>${result.price}</td>`);    
+        document.write("</tr>"); 
+    }
+    document.write("</tbody>");
+    document.write("</table>");
+</Script>
+</html>

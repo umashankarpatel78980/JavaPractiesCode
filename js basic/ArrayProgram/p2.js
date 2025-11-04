@@ -1,0 +1,10 @@
+let bikes=["yamaha","bajaj","honda","tvs"];
+console.log(bikes.toString());
+console.log(bikes.join("-"));
+console.log(bikes.pop());
+console.log(bikes);
+console.log(bikes.push("royal enfield"));
+delete bikes[2];
+console.log(bikes);
+bikes.sort();
+console.log(bikes);

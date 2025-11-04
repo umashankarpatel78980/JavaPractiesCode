@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM | Chai Aur Code</title>
+</head>
+<body style="background-color: #212121; color: #fff;">
+    <div class="parent">
+        <div class="day" id="1">Monday</div>
+        <div class="day" id="2">Tuesday</div>
+        <div class="day" id="3">Wednesday</div>
+        <div class="day" id="4">Thursday</div>
+    </div>
+</body>
+<script>
+    const parent=document.querySelector('.parent');
+    console.log(parent);//<div class="parent">…</div>
+    console.log(parent.children);//HTMLCollection(4) [div.day, div.day, div.day, div.day]
+    console.log(parent.children[3].innerHTML);//Tuesday
+    for (let i = 0; i < parent.children.length; i++) {
+        console.log(parent.children[i].innerHTML);//Monday Tuesday Wednesday Thursday
+    }
+    parent.children[1].style.color="green";//green
+    console.log(parent.firstElementChild);//<div class="day" id="1">Monday</div>
+    console.log(parent.lastElementChild);//<div class="day" id="4">Thursday</div>
+    const dayOne=document.querySelector('.day');
+    console.log(dayOne);//div#1.day
+    console.log(dayOne.parentElement);//<div class="parent">…</div>
+    console.log(dayOne.nextElementSibling);//<div class="day" id="2" style="color: green;">Tuesday</div>
+    console.log("NODES: ",parent.childNodes);//NodeList(9)
+    
+    const div=document.createElement('div');
+    console.log(div);//<div></div>
+    div.className="main";//<div class="main"></div>
+    div.id=Math.round(Math.random()*10+1);//<div class="main" id="3"></div>
+    div.setAttribute("title","generated title")//<div class="main" id="3" title="generated title"></div>
+    div.style.backgroundColor="green";//<div class="main" id="3" title="generated title" style="background-color:green;"></div>
+    div.style.padding="12px";//<div class="main" id="3" title="generated title" style="background-color:green; padding:12px"></div>
+    // div.innerText="chai aur code";//<div class="main" id="3" title="generated title" style="background-color:green; padding:12px">chai aur code</div>
+    const addText =document.createTextNode("chai aur code");
+    div.appendChild(addText);////<div class="main" id="3" title="generated title" style="background-color:green; padding:12px">chai aur code</div>
+    document.body.appendChild(div);
+</script>                                                   
+</html>

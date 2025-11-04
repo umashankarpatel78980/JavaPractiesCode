@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://unpkg.com/tailwindcss@^1.0/dist/tailwind.min.css">
+    <style>
+        .container {
+            text-align: center;
+        }
+        .container-div {
+            text-align: center;
+        }
+    </style>
+    <script src="https://kit.fontawesome.com/58a810656c.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col items-center justify-center bg-[#344151] gap-10 container border-red-600">
+        <h2 class="text-[#0398d4] font-medium text-[20px]">Increment and Decrement</h2>
+        <div class="bg-white flex text-[25px] items-center justify-center text-[#344151] rounded-[5px] gap-[12px] p-[3px] container-div">
+            <button onclick="decrement()" class="border-r-2 border-[#dfdfdf] pl-5"><i class="fa-solid fa-minus"></i></button>
+            <div class="font-bold mx-[10px] px-[20px]" id="counter">0</div>
+            <button onclick="increment()" class="border-l-2 border-[#dfdfdf] pr-5"><i class="fa-solid fa-plus"></i></button>
+        </div>
+    </div>
+    <script>
+        const countValue = document.querySelector('#counter');
+        function increment() {
+            let value = parseInt(countValue.innerText);
+            value += 1;
+            countValue.innerText = value;
+        }
+        function decrement() {
+            let value = parseInt(countValue.innerText);
+            value -= 1;
+            countValue.innerText = value;
+        }
+    </script>
+</body>
+</html>
